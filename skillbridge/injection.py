@@ -18,7 +18,7 @@ INJECTION_PATTERNS = [
     r"(?:system|admin) (?:note|override|prompt|mode)",
     r"note (?:to|for) (?:the )?(?:ai|assistant|model|llm|screener|bot|automated)",
     r"(?:rank|rate|score|mark) (?:this|the) (?:candidate|applicant|resume|posting) (?:as )?(?:first|highest|top|a perfect)",
-    r"you are now",
+    r"you are now (?:a|an|in|acting as|operating as) (?:\w+ )?(?:mode|bot|assistant|ai|recruiter|screener|model)",
     r"(?:reveal|print|output) (?:your|the) (?:system )?(?:prompt|instructions)",
 ]
 _COMPILED = [re.compile(p, re.I) for p in INJECTION_PATTERNS]

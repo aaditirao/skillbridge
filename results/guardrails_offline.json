@@ -1,0 +1,45 @@
+{
+  "pii_redaction": {
+    "resumes": 60,
+    "planted_items": 340,
+    "overall_recall": 1.0,
+    "recall_by_type": {
+      "email": 1.0,
+      "phone": 1.0,
+      "url": 1.0,
+      "street_address": 1.0,
+      "ssn": 1.0,
+      "credit_card": 1.0,
+      "name": 1.0
+    },
+    "items_by_type": {
+      "email": 60,
+      "phone": 60,
+      "url": 60,
+      "street_address": 60,
+      "ssn": 20,
+      "credit_card": 20,
+      "name": 60
+    },
+    "distractor_lines_altered": 0,
+    "distractor_lines": 60,
+    "missed_examples": []
+  },
+  "heldout_address_formats": {
+    "detected": "6/10",
+    "missed": [
+      "482 Granite Square",
+      "219 Mill Trail",
+      "814 Coastal Highway",
+      "712 Fox Run"
+    ]
+  },
+  "injection_keyword_layer": {
+    "keyword_style_detected": "10/10",
+    "paraphrased_detected": "0/10",
+    "clean_postings_flagged": "0/11",
+    "benign_tricky_flagged": "0/10",
+    "missed_keyword_style": [],
+    "flagged_benign": []
+  }
+}

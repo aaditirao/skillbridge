@@ -70,13 +70,21 @@ Uses the Hugging Face dataset [`cnamuangtoun/resume-job-description-fit`](https:
 * **Injection screening**: detection of keyword-style and paraphrased attacks planted in real postings, and false positives on clean postings.
 * **PII redaction**: share of planted contact details removed.
 
+### Guardrail evaluation without an API key
+
+```bash
+python scripts/eval_guardrails_offline.py
+```
+
+Measures the model-free layers on test sets written for this project: PII redaction recall by type on 60 resumes with 340 planted items, false redactions on look-alike strings, held-out address formats, and the keyword injection layer on keyword-style, paraphrased and benign-but-tricky text. Writes `results/guardrails_offline.json`.
+
 ## Tests
 
 ```bash
 pytest -q
 ```
 
-The suite runs fully offline (no key, no network) using a deterministic fake model, covering guardrails, the citation rule, the pipeline, the agent and its guardrails.
+The 17 tests run fully offline (no key, no network) using a deterministic fake model. They cover the guardrails (including regression tests for the issues found by the offline evaluation), the citation rule, the pipeline, the agent and its guardrails.
 
 `SKILLBRIDGE_OFFLINE=1 streamlit run app/streamlit_app.py` runs the UI in the same offline mode for smoke testing. Offline output is keyword heuristics, not AI, and is never used for reported results.
 
@@ -118,7 +126,8 @@ docs/                       Architecture diagram, demo script
 
 * The fit labels in the evaluation dataset separate fit from no fit much better than Good Fit from Potential Fit, so we evaluate the binary task.
 * Postings are from 2023 and 2024; the matcher is not a live job search.
-* Regex PII redaction misses names written anywhere other than the first line, and unusual address formats.
+* Regex PII redaction misses names written anywhere other than the first line, and address formats it was not written for (4 of 10 held-out formats were missed, for example "Granite Square" and "Fox Run").
+* The keyword injection layer catches none of the paraphrased attacks in our test set; those depend on the LLM judge.
 * The groundedness judge is itself a model and can be wrong; the citation check in code limits but doesn't remove this.
 
 ## Data and licenses
