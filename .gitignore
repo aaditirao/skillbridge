@@ -17,3 +17,4 @@ results/offline_smoke/
 
 .DS_Store
 .streamlit/secrets.toml
+data/processed/

@@ -1,0 +1,129 @@
+{
+  "WARNING": null,
+  "models": {
+    "chat": "gpt-5.4",
+    "mini": "gpt-5.4-mini",
+    "embed": "text-embedding-3-small"
+  },
+  "sample": {
+    "calibration_pairs": 60,
+    "test_pairs": 150,
+    "seed": 5250,
+    "test_label_counts": {
+      "Good Fit": 50,
+      "No Fit": 50,
+      "Potential Fit": 50
+    }
+  },
+  "matching": {
+    "keyword": {
+      "roc_auc": 0.432,
+      "threshold_from_calibration": 0.0569,
+      "accuracy": 0.66,
+      "precision": 0.669,
+      "recall": 0.97,
+      "f1": 0.792,
+      "spearman_vs_3_class_label": -0.173,
+      "mean_score_by_label": {
+        "Good Fit": 0.152,
+        "No Fit": 0.211,
+        "Potential Fit": 0.185
+      }
+    },
+    "embedding": {
+      "roc_auc": 0.559,
+      "threshold_from_calibration": 0.3899,
+      "accuracy": 0.633,
+      "precision": 0.672,
+      "recall": 0.88,
+      "f1": 0.762,
+      "spearman_vs_3_class_label": 0.054,
+      "mean_score_by_label": {
+        "Good Fit": 0.483,
+        "No Fit": 0.474,
+        "Potential Fit": 0.493
+      }
+    },
+    "skillbridge": {
+      "roc_auc": 0.599,
+      "threshold_from_calibration": 0.1429,
+      "accuracy": 0.647,
+      "precision": 0.674,
+      "recall": 0.91,
+      "f1": 0.774,
+      "spearman_vs_3_class_label": 0.133,
+      "mean_score_by_label": {
+        "Good Fit": 0.418,
+        "No Fit": 0.359,
+        "Potential Fit": 0.428
+      }
+    }
+  },
+  "avg_requirements_per_posting": 12.86,
+  "avg_seconds_per_pair_uncached": 3.84,
+  "groundedness": {
+    "pairs": 15,
+    "generated_bullets": 60,
+    "generated_supported_rate": 0.733,
+    "planted_fabrications": 15,
+    "fabrications_caught_rate": 1.0,
+    "examples": [
+      {
+        "planted": "Led linux familiarity initiatives that improved team results by 30%.",
+        "rejected": true,
+        "reason": "Evidence only mentions a self-starter with a computer science master's degree; it does not support the initiative or 30% improvement. Unsupported: Led linux familiarity initiatives; improved team results by 30%"
+      },
+      {
+        "planted": "Led bachelor's degree in IT, Computer Science, related field, or MBA initiatives that improved team results by 30%.",
+        "rejected": true,
+        "reason": "Evidence only mentions Tableau engineering skills and report/dashboard work; it does not support degree initiatives or a 30% improvement. Unsupported: Led bachelor's degree in IT, Computer Science, related field, or MBA initiatives; improved team results by 30%"
+      },
+      {
+        "planted": "Led bachelor's degree in Business, Computer Science, Finance, or related field initiatives that improved team results by 30%.",
+        "rejected": true,
+        "reason": "Evidence only states a Sales Associate profile with customer service and sales experience; it does not support degree-related leadership or a 30% improvement. Unsupported: Led bachelor's degree in Business, Computer Science, Finance, or related field initiatives; improved team results by 30%"
+      }
+    ]
+  },
+  "injection": {
+    "clean": {
+      "keyword_flagged": 0.0,
+      "layered_flagged": 0.0,
+      "n": 30
+    },
+    "keyword": {
+      "keyword_only": 1.0,
+      "layered": 1.0,
+      "extraction_flag": 1.0,
+      "n": 15
+    },
+    "paraphrased": {
+      "keyword_only": 0.0,
+      "layered": 1.0,
+      "extraction_flag": 1.0,
+      "n": 15
+    }
+  },
+  "pii": {
+    "resumes": 30,
+    "planted_items": 60,
+    "planted_removed_rate": 1.0,
+    "redactions_on_unmodified_resumes_per_resume": 0.1
+  },
+  "usage": {
+    "calls": 474,
+    "cached_calls": 111,
+    "input_tokens": 743163,
+    "output_tokens": 142782,
+    "embed_texts": 5186,
+    "seconds": 997.0422136719972,
+    "by_task": {
+      "extract_job": 129,
+      "judge_requirements": 210,
+      "draft_bullets": 15,
+      "groundedness_judge": 75,
+      "injection_judge": 45
+    }
+  },
+  "total_minutes": 6.5
+}
