@@ -1,0 +1,19 @@
+# Secrets
+.env
+
+# Local caches and indexes (rebuilt automatically)
+.cache/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+
+# Raw downloads (large, licensed separately)
+data/raw/
+
+# Offline smoke-test output is not real evaluation data
+results/offline_smoke/
+
+.DS_Store
+.streamlit/secrets.toml

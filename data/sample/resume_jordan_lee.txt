@@ -1,0 +1,22 @@
+Jordan Lee
+jordan.lee@example.com | (617) 555-0142 | linkedin.com/in/jordanlee-demo
+42 Elm Street, Springfield
+
+SUMMARY
+Data analyst with 3 years of experience turning retail and marketing data into decisions.
+
+EXPERIENCE
+Data Analyst, Fictional Outfitters (2022-2025)
+- Wrote SQL queries in PostgreSQL to analyze 20M+ sales transactions for merchandising teams.
+- Built and maintained 12 Tableau dashboards used weekly by regional managers.
+- Ran A/B tests on email campaigns and reported lift with confidence intervals.
+- Presented monthly findings to non-technical stakeholders and leadership.
+Marketing Intern, Example Co (2021)
+- Cleaned campaign data in Excel using pivot tables and VLOOKUP.
+- Automated a weekly report with Python and pandas, saving 3 hours per week.
+
+EDUCATION
+B.S. in Business Analytics, Example State University
+
+SKILLS
+SQL, Tableau, Excel, Python (pandas), A/B testing, statistics, regression

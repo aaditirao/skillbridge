@@ -1,0 +1,34 @@
+digraph SkillBridge {
+  graph [rankdir=TB, bgcolor="white", fontname="Helvetica", nodesep=0.35, ranksep=0.45, pad=0.2];
+  node  [shape=box, style="rounded,filled", fontname="Helvetica", fontsize=11, color="#1f3a68", fillcolor="#eef2f8", penwidth=1.2];
+  edge  [color="#5a6b85", fontname="Helvetica", fontsize=9, arrowsize=0.7];
+
+  subgraph cluster_offline {
+    label="Offline preparation (scripts/prepare_postings.py)"; fontsize=11; color="#c9d2e0"; style="rounded";
+    kaggle   [label="Kaggle LinkedIn\npostings (124K)", shape=cylinder, fillcolor="#ffffff"];
+    filter   [label="Filter to data &\nanalytics roles"];
+    extract  [label="Structured extraction\nJobProfile (Pydantic)"];
+    quarantine [label="Injection screen\nkeywords + extraction flag", fillcolor="#fff4d6", color="#b7791f"];
+    chroma   [label="ChromaDB\nposting embeddings", shape=cylinder, fillcolor="#ffffff"];
+    kaggle -> filter -> extract -> quarantine -> chroma;
+  }
+
+  subgraph cluster_online {
+    label="Per resume (Streamlit app / agent)"; fontsize=11; color="#c9d2e0"; style="rounded";
+    resume   [label="Resume\nPDF / text", shape=note, fillcolor="#ffffff"];
+    pii      [label="PII redaction\n(input guardrail)", fillcolor="#fff4d6", color="#b7791f"];
+    lines    [label="Evidence lines\n+ embeddings"];
+    shortlist[label="Shortlist top 15\npostings (retrieval)"];
+    judge    [label="Requirement judge\nmet / partial / missing\n+ citation check"];
+    rank     [label="Ranked matches\n& gaps"];
+    draft    [label="Tailored bullets"];
+    ground   [label="Groundedness judge\n(output guardrail)", fillcolor="#fff4d6", color="#b7791f"];
+    ui       [label="Streamlit UI\nMatches / Tailor / Chat", shape=oval, fillcolor="#dcfce7", color="#2f855a"];
+    resume -> pii -> lines -> shortlist -> judge -> rank -> ui;
+    rank -> draft -> ground -> ui;
+  }
+  chroma -> shortlist [style=dashed, label="nearest\nneighbours"];
+
+  agent [label="Agents SDK agent\n4 tools, injection guard in,\nPII guard out", fillcolor="#dbeafe"];
+  ui -> agent [dir=both, style=dashed, label="chat"];
+}

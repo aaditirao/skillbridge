@@ -1,0 +1,20 @@
+Sam Patel
+sam.patel@example.org | 216-555-0199
+
+PROFILE
+Industrial engineering graduate focused on operations and supply chain analytics.
+
+EXPERIENCE
+Operations Analyst Intern, Fictional Motors (2024)
+- Built a discrete-event simulation of an assembly line in Python to test staffing scenarios.
+- Formulated a linear programming model to reduce changeover time on two production lines.
+- Created Excel scenario models for inventory reorder points.
+Research Assistant, Example Tech University (2023-2024)
+- Applied regression analysis in R to study supplier lead-time variability.
+
+EDUCATION
+B.S. in Industrial Engineering, Example Tech University
+Lean Six Sigma Green Belt (coursework)
+
+SKILLS
+Python, R, Excel, linear programming, simulation, statistics, Lean
