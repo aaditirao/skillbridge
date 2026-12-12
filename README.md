@@ -70,6 +70,24 @@ Uses the Hugging Face dataset [`cnamuangtoun/resume-job-description-fit`](https:
 * **Injection screening**: detection of keyword-style and paraphrased attacks planted in real postings, and false positives on clean postings.
 * **PII redaction**: share of planted contact details removed.
 
+### Results (150 test pairs, course models)
+
+| Method | ROC AUC (fit vs no fit) |
+|---|---|
+| Keyword overlap (ATS-style) | 0.432 |
+| Whole-document embeddings | 0.559 |
+| **SkillBridge** | **0.599** |
+
+| Guardrail | Result |
+|---|---|
+| Paraphrased injections caught: keyword layer / LLM judge | 0 of 15 / **15 of 15** |
+| Clean postings wrongly flagged | 0 of 30 |
+| Drafted bullets accepted by the groundedness judge | 44 of 60 (73%) |
+| Planted fabricated bullets rejected | 15 of 15 |
+| Planted contact details removed | 60 of 60 in dataset resumes; 340 of 340 in the offline set |
+
+The matching gain is modest (95% interval on each AUC about plus or minus 0.09), and thresholded accuracy is no better than always predicting fit; see the report for the full discussion. Full numbers are in `results/metrics.json`.
+
 ### Guardrail evaluation without an API key
 
 ```bash
@@ -124,7 +142,7 @@ docs/                       Architecture diagram, demo script
 
 ## Limitations
 
-* The fit labels in the evaluation dataset separate fit from no fit much better than Good Fit from Potential Fit, so we evaluate the binary task.
+* Matching improves on both baselines but only modestly (AUC 0.60), and the dataset's Good Fit and Potential Fit pairs are indistinguishable, so we evaluate the binary task.
 * Postings are from 2023 and 2024; the matcher is not a live job search.
 * Regex PII redaction misses names written anywhere other than the first line, and address formats it was not written for (4 of 10 held-out formats were missed, for example "Granite Square" and "Fox Run").
 * The keyword injection layer catches none of the paraphrased attacks in our test set; those depend on the LLM judge.
